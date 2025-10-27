@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Iniciando o seeding de 20 pets...');
+  console.log('Iniciando o seeding de 50 pets...');
 
   // Deleta todos os pets existentes para evitar duplicatas em cada execução
   await prisma.pets.deleteMany();
@@ -12,9 +12,10 @@ async function main() {
   const pets = [];
   const especies = ['Cachorro', 'Gato', 'Pássaro', 'Peixe', 'Hamster'];
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 50; i++) { // 👈 Alterado de 20 para 50
     const especieAleatoria = faker.helpers.arrayElement(especies);
     let nomeAleatorio;
+
     // Adapta o nome gerado pelo faker à espécie do pet
     if (especieAleatoria === 'Cachorro') {
       nomeAleatorio = faker.animal.dog();
@@ -36,12 +37,12 @@ async function main() {
     });
   }
 
-  // Cria 20 pets de uma vez no banco de dados
+  // Cria 50 pets de uma vez no banco de dados
   await prisma.pets.createMany({
     data: pets,
   });
 
-  console.log('Seeding concluído! 20 pets foram criados.');
+  console.log('Seeding concluído! 50 pets foram criados.');
 }
 
 main()
