@@ -54,13 +54,11 @@ export const listarUm = async (req,res) => {
 
 export const criar = async (req, res) => {
     try {
-        // De onde vem os dados para cá? Para eu usar para criar
         const { nome, especie, idade, dono } = req.body
 
-        const dado = req.body
+        const dado = req.body  
 
-        // Validacao campos obrigatorios
-        const camposObrigatorios = ['nome', 'especie', 'idade', 'dono'];
+        const camposObrigatorios = ['nome', 'especie', 'dono'];
 
         const faltando = camposObrigatorios.filter(campo => !dado[campo]);
 
@@ -73,15 +71,14 @@ export const criar = async (req, res) => {
         const novoPet = await PetModel.create(dado);
 
         res.status(201).json({
-            mensagem: 'Pet criado com sucesso!',
+            mensagem: 'Pet foi Criado com sucesso!',
             pet: novoPet
-        })
-
+        });
 
     } catch (error) {
         res.status(500).json({
             erro: 'Erro ao criar pet',
-            detalhes: error.message
+            detalhes: error.mensage
         })
     }
 }
@@ -94,7 +91,7 @@ export const apagar = async (req, res) => {
 
         if (!petExiste) {
             return res.status(404).json({
-                erro: 'pet não encontrado com esse id',
+                erro: 'Pet há pets com esse id',
                 id: id
             })
         }
@@ -123,16 +120,15 @@ export const atualizar = async (req, res) => {
 
         if (!petExiste) {
             return res.status(404).json({
-                erro: 'Pet não encontrado com esse id',
+                erro: 'Pet não foi encontrado com esse id',
                 id: id
             })
         }
 
-
         const petAtualizado = await PetModel.update(id, dados);
 
         res.status(200).json({
-            mensagem: 'Pet atualizado com sucesso',
+            mensagem: 'Pet foi atualizado com sucesso',
             pet: petAtualizado
         })
 

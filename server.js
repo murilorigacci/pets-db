@@ -9,7 +9,7 @@ app.use(express.json());
 
 // Carregar variáveis de ambiente e definir constante para porta do servidor
 dotenv.config();
-const serverPort = process.env.PORT || 3001;
+const serverPort = process.env.PORT || 3000;
 
 // Rota principal GET para "/"
 app.get("/", (req, res) => {

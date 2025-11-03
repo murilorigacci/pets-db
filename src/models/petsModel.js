@@ -1,9 +1,10 @@
 import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
+
 export const findAll = async () => {
     return await prisma.pets.findMany({
-        orderBy: { nome: 'asc'}
+        orderBy: { nome: 'asc' }
     });
 }
 
@@ -13,8 +14,8 @@ export const findById = async (id) => {
     });
 }
 
-export const create = async (data) => {
-    return await prisma.pet.create({
+export const create = async (data) =>   {
+    return await prisma.pets.create({
         data: {
             nome: data.nome,
             especie: data.especie,
@@ -25,21 +26,19 @@ export const create = async (data) => {
 }
 
 export const deletePet = async (id) => {
-    return await prisma.pet.delete({
+    return await prisma.pets.delete({
         where: { id: Number(id) }
     })
 }
 
-
 export const update = async (id, data) => {
-    return await prisma.pet.update({
+    return await prisma.pets.update({
         where: { id: Number(id) },
         data: {
             ...(data.nome && { nome: data.nome }),
             ...(data.especie && { especie: data.especie }),
             ...(data.idade && { idade: data.idade }),
             ...(data.dono && { dono: data.dono }),
-            ...(data.ativo !== undefined && { ativo: data.ativo }),
         }
     })
 }
